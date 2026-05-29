@@ -1,0 +1,29 @@
+<section class="section-head">
+  <div>
+    <p class="eyebrow">Novo vprašanje</p>
+    <h1>Objavi vprašanje</h1>
+  </div>
+</section>
+
+<form action="/questions" method="POST" class="form-card">
+  <label for="title">Naslov vprašanja</label>
+  <input
+    id="title"
+    type="text"
+    name="title"
+    required
+    maxlength="120"
+    placeholder="Na kratko opišite težavo"
+  >
+
+  <label for="description">Podrobnejši opis</label>
+  <textarea
+    id="description"
+    name="description"
+    rows="8"
+    required
+    placeholder="Natančno opišite problem, da bodo odgovori čim bolj uporabni."
+  ></textarea>
+
+  <button type="submit" class="button button-primary">Objavi vprašanje</button>
+</form>
