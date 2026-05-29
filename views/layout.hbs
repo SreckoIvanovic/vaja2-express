@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{#if title}}{{title}} | {{/if}}Vaja 2 Express</title>
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">Vaja 2 Express</a>
+
+      <nav class="site-nav">
+        <a href="/" class="{{#if (eq currentPath "/")}}active{{/if}}">Domov</a>
+        <a href="/questions" class="{{#if (eq currentPath "/questions")}}active{{/if}}">Vprašanja</a>
+        <a href="/questions/hot" class="{{#if (eq currentPath "/questions/hot")}}active{{/if}}">Vroča vprašanja</a>
+
+        {{#if session.userId}}
+          <a href="/questions/add" class="{{#if (eq currentPath "/questions/add")}}active{{/if}}">Novo vprašanje</a>
+          <a href="/users/profile" class="{{#if (eq currentPath "/users/profile")}}active{{/if}}">Profil</a>
+          <a href="/users/logout">Odjava</a>
+        {{else}}
+          <a href="/users/register" class="{{#if (eq currentPath "/users/register")}}active{{/if}}">Registracija</a>
+          <a href="/users/login" class="{{#if (eq currentPath "/users/login")}}active{{/if}}">Prijava</a>
+        {{/if}}
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-content">
+    {{#if success}}
+      <div class="alert alert-success">{{success}}</div>
+    {{/if}}
+
+    {{#if errorMessage}}
+      <div class="alert alert-error">{{errorMessage}}</div>
+    {{/if}}
+
+    {{{body}}}
+  </main>
+</body>
+</html>
