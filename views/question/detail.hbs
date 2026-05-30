@@ -1,0 +1,87 @@
+<article class="card detail-card">
+  <div class="card-top">
+    <span class="badge">Vprašanje</span>
+    <span class="meta">{{formatDate question.createdAt}}</span>
+  </div>
+
+  <h1>{{question.title}}</h1>
+  <p class="detail-text">{{question.description}}</p>
+
+  <div class="card-footer">
+    <span>Avtor: {{question.userId.username}}</span>
+  </div>
+</article>
+
+<section class="section-head">
+  <h2>Odgovori</h2>
+</section>
+
+{{#if acceptedAnswer}}
+  <article class="card accepted">
+    <div class="card-top">
+      <span class="badge badge-success">Pravilni odgovor</span>
+      <span class="meta">{{formatDate acceptedAnswer.createdAt}}</span>
+    </div>
+
+    <p>{{acceptedAnswer.content}}</p>
+
+    <div class="card-footer">
+      <span>Avtor: {{acceptedAnswer.userId.username}}</span>
+    </div>
+  </article>
+{{/if}}
+
+{{#if otherAnswers.length}}
+  <div class="answer-list">
+    {{#each otherAnswers}}
+      <article class="card answer-card">
+        <div class="card-top">
+          <span class="badge">Odgovor</span>
+          <span class="meta">{{formatDate this.createdAt}}</span>
+        </div>
+
+        <p>{{this.content}}</p>
+
+        <div class="card-footer">
+          <span>Avtor: {{this.userId.username}}</span>
+        </div>
+
+        {{#if ../canAcceptAnswer}}
+          <form action="/questions/{{../question._id}}/accept/{{this._id}}" method="POST" class="inline-form">
+            <button type="submit" class="button button-secondary">Sprejmi odgovor</button>
+          </form>
+        {{/if}}
+      </article>
+    {{/each}}
+  </div>
+{{else}}
+  {{#unless acceptedAnswer}}
+    <div class="empty-state">
+      <h3>To vprašanje še nima odgovorov.</h3>
+      <p>Dodajte prvi odgovor in pomagajte rešiti težavo.</p>
+    </div>
+  {{/unless}}
+{{/if}}
+
+{{#if session.userId}}
+  <section class="form-section">
+    <div class="section-head">
+      <h2>Dodaj odgovor</h2>
+    </div>
+
+    <form action="/answers/{{question._id}}" method="POST" class="form-card">
+      <label for="content">Vaš odgovor</label>
+      <textarea id="content" name="content" rows="6" required placeholder="Napišite uporaben in jasen odgovor..."></textarea>
+      <button type="submit" class="button button-primary">Objavi odgovor</button>
+    </form>
+  </section>
+{{else}}
+  <div class="empty-state">
+    <h3>Za oddajo odgovora se morate prijaviti.</h3>
+    <p>Prijavite se ali ustvarite račun in sodelujte v razpravi.</p>
+    <div class="hero-actions">
+      <a href="/users/login" class="button button-primary">Prijava</a>
+      <a href="/users/register" class="button button-secondary">Registracija</a>
+    </div>
+  </div>
+{{/if}}
