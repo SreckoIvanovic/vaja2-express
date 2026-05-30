@@ -1,0 +1,38 @@
+<section class="section-head">
+  <div>
+    <p class="eyebrow">Najbolj aktivna vsebina</p>
+    <h1>Vroca vprasanja</h1>
+  </div>
+</section>
+
+{{#if questions.length}}
+  <div class="card-grid">
+    {{#each questions}}
+      <article class="card question-card">
+        <div class="card-top">
+          <span class="badge">Vroce vprasanje</span>
+          <span class="meta">{{formatDate this.createdAt}}</span>
+        </div>
+
+        <h3><a href="/questions/{{this._id}}">{{this.title}}</a></h3>
+        <p>{{this.description}}</p>
+
+        <div class="card-footer">
+          <span>Avtor: {{this.userId.username}}</span>
+          <span>Ogledi: {{this.viewsCount}}</span>
+          <span>Odzivi (7 dni): {{this.recentAnswersCount}}</span>
+          <span>Aktivnost: {{this.activityScore}}</span>
+        </div>
+
+        <div class="inline-form">
+          <a href="/questions/{{this._id}}" class="button button-secondary">Odpri vprasanje</a>
+        </div>
+      </article>
+    {{/each}}
+  </div>
+{{else}}
+  <div class="empty-state">
+    <h3>Ni vrocih vprasanj.</h3>
+    <p>Ko bodo uporabniki odpirali in komentirali vprasanja, se bodo prikazala tukaj.</p>
+  </div>
+{{/if}}
