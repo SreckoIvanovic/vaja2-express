@@ -1,0 +1,39 @@
+<section class="section-head">
+  <div>
+    <p class="eyebrow">Pregled</p>
+    <h1>Vsa vprašanja</h1>
+  </div>
+
+  {{#if session.userId}}
+    <a href="/questions/add" class="button button-primary">Novo vprašanje</a>
+  {{/if}}
+</section>
+
+{{#if questions.length}}
+  <div class="card-grid">
+    {{#each questions}}
+      <article class="card question-card">
+        <div class="card-top">
+          <span class="badge">Vprašanje</span>
+          <span class="meta">{{formatDate this.createdAt}}</span>
+        </div>
+
+        <h3><a href="/questions/{{this._id}}">{{this.title}}</a></h3>
+        <p>{{this.description}}</p>
+
+        <div class="card-footer">
+          <span>Avtor: {{this.userId.username}}</span>
+          <a href="/questions/{{this._id}}" class="text-link">Preberi več</a>
+        </div>
+      </article>
+    {{/each}}
+  </div>
+{{else}}
+  <div class="empty-state">
+    <h3>Ni vprašanj za prikaz.</h3>
+    <p>Ko bo nekdo objavil vprašanje, se bo pojavilo tukaj.</p>
+    {{#if session.userId}}
+      <a href="/questions/add" class="button button-primary">Objavi vprašanje</a>
+    {{/if}}
+  </div>
+{{/if}}
