@@ -1,0 +1,30 @@
+<section class="section-head">
+  <div>
+    <p class="eyebrow">Dobrodošli nazaj</p>
+    <h1>Prijava</h1>
+  </div>
+</section>
+
+<form action="/users/login" method="POST" class="form-card form-narrow">
+  <label for="username">Uporabniško ime</label>
+  <input
+    id="username"
+    type="text"
+    name="username"
+    required
+    autocomplete="username"
+    placeholder="Vnesite uporabniško ime"
+  >
+
+  <label for="password">Geslo</label>
+  <input
+    id="password"
+    type="password"
+    name="password"
+    required
+    autocomplete="current-password"
+    placeholder="Vnesite geslo"
+  >
+
+  <button type="submit" class="button button-primary">Prijava</button>
+</form>
