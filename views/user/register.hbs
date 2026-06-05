@@ -1,0 +1,42 @@
+<section class="section-head">
+  <div>
+    <p class="eyebrow">Ustvarite račun</p>
+    <h1>Registracija</h1>
+  </div>
+</section>
+
+<form action="/users" method="POST" class="form-card form-narrow">
+  <label for="username">Uporabniško ime</label>
+  <input
+    id="username"
+    type="text"
+    name="username"
+    required
+    maxlength="30"
+    autocomplete="username"
+    placeholder="Izberite uporabniško ime"
+  >
+
+  <label for="email">Email</label>
+  <input
+    id="email"
+    type="email"
+    name="email"
+    required
+    autocomplete="email"
+    placeholder="Vnesite email naslov"
+  >
+
+  <label for="password">Geslo</label>
+  <input
+    id="password"
+    type="password"
+    name="password"
+    required
+    minlength="6"
+    autocomplete="new-password"
+    placeholder="Izberite varno geslo"
+  >
+
+  <button type="submit" class="button button-primary">Registracija</button>
+</form>
